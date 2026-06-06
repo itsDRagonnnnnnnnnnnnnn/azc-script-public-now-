@@ -1,0 +1,61 @@
+-- 1. Create the ScreenGui and protect it from the game's normal UI detection
+local ScreenGui = Instance.new("ScreenGui")
+-- Using getgenv().protect_gui or CoreGui makes it harder for games to detect your menu
+if getgenv and getgenv().protect_gui then
+    getgenv().protect_gui(ScreenGui)
+    ScreenGui.Parent = game:GetService("CoreGui")
+else
+    ScreenGui.Parent = game:GetService("CoreGui")
+end
+
+-- 2. Create the main Menu Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "SkyboxMenu"
+MainFrame.Size = UDim2.new(0, 200, 0, 150)
+MainFrame.Position = UDim2.new(0.5, -100, 0.5, -75)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true -- Allows you to drag the menu around your screen
+MainFrame.Parent = ScreenGui
+
+-- Add a little corner rounding
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 8)
+Corner.Parent = MainFrame
+
+-- 3. Create the Change Skybox Button
+local SkyButton = Instance.new("TextButton")
+SkyButton.Size = UDim2.new(0, 160, 0, 40)
+SkyButton.Position = UDim2.new(0.5, -80, 0.5, -20)
+SkyButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+SkyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SkyButton.Text = "Change Skybox"
+SkyButton.Font = Enum.Font.SourceSansBold
+SkyButton.TextSize = 18
+SkyButton.Parent = MainFrame
+
+local ButtonCorner = Instance.new("UICorner")
+ButtonCorner.CornerRadius = UDim.new(0, 6)
+ButtonCorner.Parent = SkyButton
+
+-- 4. The Action (What happens when you click the menu button)
+SkyButton.MouseButton1Click:Connect(function()
+    local lighting = game:GetService("Lighting")
+    local newSkyboxImage = "rbxassetid://106237155086013" -- Put your image ID here!
+    
+    local sky = lighting:FindFirstChildOfClass("Sky")
+    if not sky then
+        sky = Instance.new("Sky")
+        sky.Parent = lighting
+    end
+    
+    sky.SkyboxBk = newSkyboxImage
+    sky.SkyboxDn = newSkyboxImage
+    sky.SkyboxFt = newSkyboxImage
+    sky.SkyboxLf = newSkyboxImage
+    sky.SkyboxRt = newSkyboxImage
+    sky.SkyboxUp = newSkyboxImage
+    
+    SkyButton.Text = "Sky Changed!"
+end)
